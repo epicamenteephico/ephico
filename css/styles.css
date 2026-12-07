@@ -1,44 +1,112 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Grenze+Gotisch:wght@600&display=swap');
 
+/* =========================================================
+   1. VARIÁVEIS
+   ========================================================= */
+
 :root {
-    --accordion-text: #ebe4c5;
-    --accordion-background: #f0865c;
-    --accordion-panel: #f2f2f1;
+    /* Medidas */
+    --sidebar-w: min(350px, 85vw);
+    --raio: 12px;
+    --raio-pequeno: 6px;
+
+    /* Sidebar */
     --sidebar-background: #9b240c;
-    --link: #f0865c;
-    --link-hover: #f1ca1c;
+    --accordion-background: #f0865c;
+    --accordion-text: #ebe4c5;
+    --accordion-panel: #f2f2f1;
+    --link-sidebar: #f0865c;
+    --link-sidebar-hover: #f1ca1c;
+
+    /* Corpo */
     --body-background: #f2f2f1;
+    --text-color: #3d3e3a;
+    --title-color: #9b240c;
+    --link-corpo: #b8461f;
+    --link-corpo-hover: #9b240c;
+
+    /* Conceitos */
     --conceitos-fundo: #e2e1e1;
     --conceitos-barra: #f0865c;
     --conceitos-titulo: #9b240c;
+
+    /* Botões */
     --button-color: #9b240c;
     --button-arrow: #f2f2f1;
     --button-hover: #f1ca1c;
-    --text-color: #3d3e3a;
-    --title-color: #9b240c;
+
+    /* Banner */
     --banner-border: #9b240c;
     --banner-background: #f2f2f1;
+
+    /* Tabelas */
     --table-header-background: #ecd776;
     --table-body-background: #ebe4c5;
-    --caixa-normal-background: #f0865c;
+
+    /* Caixas e esquemas */
+    --caixa-normal-background: #c9522b;
     --caixa-final-background: #9b240c;
     --caixas-texto: #ebe4c5;
     --seta: #9b240c;
     --borda: #f1ca1c;
 }
 
+/* ---------- Tema de Natal ----------
+   Ativar com: document.documentElement.dataset.theme = "christmas";
+   ou <html lang="pt" data-theme="christmas"> */
 [data-theme="christmas"] {
-    --accordion-text: #ffffff;
-    --accordion-background: #b22222;
-    --accordion-panel: #e8eee5;
-    --sidebar-background: #164b32;
-    --link: #e8e8e8;
-    --link-hover: #d4af37;
+    /* Sidebar */
+    --sidebar-background: #0b3d22;
+    --accordion-background: #b3122b;
+    --accordion-text: #fff8e7;
+    --accordion-panel: #fff8e7;
+    --link-sidebar: #fff8e7;
+    --link-sidebar-hover: #ffd54a;
+
+    /* Corpo */
+    --body-background: #fff8e7;
+    --text-color: #2a2a2a;
+    --title-color: #b3122b;
+    --link-corpo: #0f6b35;
+    --link-corpo-hover: #b3122b;
+
+    /* Conceitos */
+    --conceitos-fundo: #f3e7c9;
+    --conceitos-barra: #0f6b35;
+    --conceitos-titulo: #b3122b;
+
+    /* Botões */
+    --button-color: #b3122b;
+    --button-arrow: #fff8e7;
+    --button-hover: #0f6b35;
+
+    /* Banner */
+    --banner-border: #d4af37;
+    --banner-background: #fff8e7;
+
+    /* Tabelas */
+    --table-header-background: #e8d08a;
+    --table-body-background: #f6ebcb;
+
+    /* Caixas */
+    --caixa-normal-background: #146b3a;
+    --caixa-final-background: #b3122b;
+    --caixas-texto: #fff8e7;
+    --seta: #b3122b;
+    --borda: #d4af37;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Grenze Gotisch', serif;
-  font-weight: 600;
+
+/* =========================================================
+   2. BASE
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+[id] {
+    scroll-margin-top: 60px;
 }
 
 body {
@@ -49,8 +117,29 @@ body {
     background-color: var(--body-background);
 }
 
-a {
-    color: var(--link)
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+#conteudo {
+    transition: margin-left .5s;
+    padding: 20px;
+}
+
+main {
+    max-width: 75ch;
+    margin-inline: auto;
+}
+
+
+/* =========================================================
+   3. TIPOGRAFIA E LINKS
+   ========================================================= */
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Grenze Gotisch', serif;
+    font-weight: 600;
 }
 
 h1 {
@@ -61,7 +150,7 @@ h1 {
 
 h2 {
     font-size: 34px;
-    margin-bottom: 25px
+    margin-bottom: 25px;
 }
 
 h3 {
@@ -93,21 +182,70 @@ p {
     color: var(--text-color);
 }
 
-.argumento li:last-child{
+/* Links do corpo do texto (fundo claro) */
+a {
+    color: var(--link-corpo);
+}
+
+a:hover {
+    color: var(--link-corpo-hover);
+}
+
+/* Links externos ganham uma setinha (mailto: não tem target, por isso não leva) */
+a[target="_blank"]::after {
+    content: " ↗";
+    font-size: 0.8em;
+}
+
+/* Foco visível para quem navega por teclado */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--link-sidebar-hover);
+    outline-offset: 2px;
+}
+
+/* Texto só para leitores de ecrã */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.argumento li:last-child {
     list-style-type: "∴ ";
 }
 
-th, td {
-    text-align: center;
-    vertical-align: middle;
-    padding: 10px;
+
+/* =========================================================
+   4. SIDEBAR
+   ========================================================= */
+
+.accordion {
+    width: 0;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    box-sizing: border-box;
+    padding-top: 60px;
+    padding-bottom: 20px;
+    background-color: var(--sidebar-background);
+    overflow-x: hidden;
+    overflow-y: auto;
+    transition: 0.5s;
+    font-size: 26px;
 }
 
 .accordion details {
     color: var(--accordion-text);
-    border: none;
     margin-bottom: 5px;
-    border-radius: 12px;
+    border-radius: var(--raio);
     border: 2px solid var(--borda);
 }
 
@@ -137,338 +275,453 @@ th, td {
     background-color: var(--accordion-panel);
 }
 
-.accordion {
-    width: 0;
-    position: fixed;
-    z-index: 1;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    box-sizing: border-box;
-    padding-bottom: 20px;
-    background-color: var(--sidebar-background);
-    overflow-x: hidden;
-    overflow-y: auto;
-    padding-top: 60px;
-    transition: 0.5s;
-    font-size: 26px;
-}
-
+/* Links diretamente sobre a sidebar (fundo escuro) */
 .accordion a {
     padding: 8px 8px 8px 32px;
     text-decoration: none;
     font-size: 25px;
-    color: var(--link);
+    color: var(--link-sidebar);
     display: block;
     transition: 0.3s;
 }
 
 .accordion a:hover {
-    color: var(--link-hover);
+    color: var(--link-sidebar-hover);
+}
+
+/* Links dentro dos painéis (fundo claro) */
+.accordion .panel a {
+    font-size: 22px;
+    color: var(--link-corpo);
+}
+
+.accordion .panel a:hover {
+    color: var(--link-corpo-hover);
 }
 
 .accordion .closebtn {
-  position: absolute;
-  top: 0;
-  right: 25px;
-  font-size: 36px;
-  margin-left: 50px;
-}
-
-#conteudo {
-  transition: margin-left .5s;
-  padding: 20px;
-}
-
-@media screen and (max-height: 450px) {
-  .accordion {padding-top: 15px;}
-  .accordion a {font-size: 18px;}
-}
-
-.sidebar-logo {
-  width: 100%;
-  max-width: 140px;
-  height: auto;
-  margin-bottom: 24px;
-  border-radius: 12px;
-  border: 2px solid var(--borda);
+    position: absolute;
+    top: 0;
+    right: 25px;
+    margin-left: 50px;
+    font-size: 36px;
+    color: var(--accordion-text);
 }
 
 .accordion .logo-container {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 8px 8px 32px;
-  margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 8px 8px 32px;
+    margin-bottom: 24px;
 }
 
 .sidebar-logo {
-  width: 100%;
-  max-width: 140px;
-  height: auto;
-  margin-bottom: 0;
+    width: 100%;
+    max-width: 140px;
+    height: auto;
+    border-radius: var(--raio);
+    border: 2px solid var(--borda);
 }
 
 .logo-text {
-  font-family: 'Grenze Gotisch', serif;
-  font-weight: 600;
-  font-size: 40px;
-  color: var(--accordion-text);
+    font-family: 'Grenze Gotisch', serif;
+    font-weight: 600;
+    font-size: 40px;
+    color: var(--accordion-text);
 }
 
-.conceitos {
-  background-color: var(--conceitos-fundo);
-  border-left: 6px solid var(--conceitos-barra);
-  border-radius: 6px;
-  padding: 12px 20px;
-  margin: 16px 0;
+/* Botão de abrir o menu */
+.openbtn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 99;
+    border: none;
+    outline: none;
+    background-color: var(--button-color);
+    color: var(--button-arrow);
+    cursor: pointer;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 18px;
+    transition: opacity 0.3s, background-color 0.3s;
 }
 
-.conceitos h6 {
-  margin-top: 0;
-  margin-bottom: 6px;
-  color: var(--conceitos-titulo);
+.openbtn:hover {
+    background-color: var(--button-hover);
 }
 
-.conceitos p:last-child {
-  margin-bottom: 0;
+/* Escondido enquanto a sidebar está aberta */
+.openbtn.hidden {
+    opacity: 0;
+    pointer-events: none;
 }
 
+/* Botão "voltar ao topo" */
 #topbutton {
-  display: none; /* Hidden by default */
-  position: fixed; /* Fixed/sticky position */
-  bottom: 20px; /* Place the button at the bottom of the page */
-  right: 30px; /* Place the button 30px from the right */
-  z-index: 99; /* Make sure it does not overlap */
-  border: none; /* Remove borders */
-  outline: none; /* Remove outline */
-  background-color: var(--button-color); /* Set a background color */
-  color: var(--button-arrow); /* Text color */
-  cursor: pointer; /* Add a mouse pointer on hover */
-  padding: 15px; /* Some padding */
-  border-radius: 10px; /* Rounded corners */
-  font-size: 18px; /* Increase font size */
-  transform: rotate(270deg);
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 30px;
+    z-index: 99;
+    border: none;
+    outline: none;
+    background-color: var(--button-color);
+    color: var(--button-arrow);
+    cursor: pointer;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 18px;
+    transform: rotate(270deg);
 }
 
 #topbutton:hover {
     background-color: var(--button-hover);
 }
 
-.openbtn {
-  position: fixed;
-  top: 20px;
-  left: 20px;
-  z-index: 99;
-  border: none;
-  outline: none;
-  background-color: var(--button-color);
-  color: var(--button-arrow);
-  cursor: pointer;
-  padding: 12px 16px;
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 18px;
-  transition: opacity 0.3s, background-color 0.3s;
-}
 
-.openbtn:hover {
-  background-color: var(--button-hover);
-}
+/* =========================================================
+   5. BANNER
+   ========================================================= */
 
-/* Hidden while the sidebar is open */
-.openbtn.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* ---------- Banner da página inicial ---------- */
 .banner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin: 0 0 40px;
-  padding-bottom: 30px;
-  border-bottom: 3px solid var(--banner-border);
-  background-color: var(--banner-background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 0 0 40px;
+    padding-bottom: 30px;
+    border-bottom: 3px solid var(--banner-border);
+    background-color: var(--banner-background);
 }
 
 .banner-logo {
-  width: 100%;
-  max-width: 220px;
-  height: auto;
-  mix-blend-mode: multiply;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    mix-blend-mode: multiply;
 }
 
 .banner h1 {
-  font-size: 80px;
-  line-height: 1;
-  margin: 0;
-  color: var(--conceitos-titulo);
+    font-size: 80px;
+    line-height: 1;
+    margin: 0;
+    color: var(--conceitos-titulo);
 }
 
-@media screen and (max-width: 600px) {
-  .banner h1 { font-size: 56px; }
+
+/* =========================================================
+   6. COMPONENTES
+   ========================================================= */
+
+/* ---------- Conceitos (alimentam o glossário) ---------- */
+.conceitos {
+    background-color: var(--conceitos-fundo);
+    border-left: 6px solid var(--conceitos-barra);
+    border-radius: var(--raio-pequeno);
+    padding: 12px 20px;
+    margin: 16px 0;
+}
+
+.conceitos h6 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    color: var(--conceitos-titulo);
+}
+
+.conceitos p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- Tabelas ---------- */
+.tabela-scroll {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 10px;
+    border: 1px solid var(--borda);
 }
 
 thead {
-  background-color: var(--table-header-background);
+    background-color: var(--table-header-background);
 }
 
-tbody{
-  background-color: var(--table-body-background);
-}
-
-
-.resumo {
-  max-width: 650px;
-  margin: 30px auto;
-  padding: 25px;
-  color: var(--caixas-texto);
-}
-
-.resumo p {
-  font-weight: 700;
-  margin-bottom: 22px;
-}
-
-.caixa, .caixa-final {
-  padding: 18px 22px;
-  border-radius: 12px;
-  text-align: center;
-  line-height: 1.6;
-  border: 2px solid var(--borda);
-}
-
-.caixa p, .caixa-final p {
-  color: var(--caixas-texto)
-}
-
-.caixa {
-  background-color: var(--caixa-normal-background);
-  font-size: 22px;
-}
-
-.caixa-final {
-  background-color: var(--caixa-final-background);
-  font-weight: 700;
-  font-size: 28px;
-}
-
-.seta {
-  text-align: center;
-  font-size: 30px;
-  color: var(--seta);
-  margin: 12px 0;
-  transform: rotate(90deg);
-}
-
-.resumo p {
-  font-size: 23px
+tbody {
+    background-color: var(--table-body-background);
 }
 
 .tabela-categoria {
-  background-color: var(--table-header-background);
-  font-weight: bold;
+    background-color: var(--table-header-background);
+    font-weight: bold;
 }
 
+.tabela-lado {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;          /* no telemóvel, o texto passa para baixo da tabela */
+    margin: 16px 0;
+}
+
+.tabela-lado table {
+    flex: 0 0 auto;
+}
+
+.tabela-texto {
+    flex: 1;
+    min-width: 240px;
+}
+
+/* ---------- Resumo em caixas ---------- */
+.resumo {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    color: var(--caixas-texto);
+}
+
+.resumo p {
+    font-weight: 700;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.caixa, .caixa-final {
+    padding: 18px 22px;
+    border-radius: var(--raio);
+    text-align: center;
+    line-height: 1.6;
+    border: 2px solid var(--borda);
+}
+
+.caixa p, .caixa-final p {
+    color: var(--caixas-texto);
+}
+
+.caixa {
+    background-color: var(--caixa-normal-background);
+    font-size: 22px;
+}
+
+.caixa-final {
+    background-color: var(--caixa-final-background);
+    font-weight: 700;
+    font-size: 28px;
+}
+
+.seta {
+    text-align: center;
+    font-size: 30px;
+    color: var(--seta);
+    margin: 12px 0;
+    transform: rotate(90deg);
+}
+
+/* ---------- Esquema de círculos ---------- */
 .esquema {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 25px;
     margin: 40px auto;
-    font-family: Arial, sans-serif;
 }
 
 .circulo {
-  width: 280px;
-  height: 280px;
-  border-radius: 50%;
-  border: 2px solid var(--borda);
-  background-color: var(--caixa-normal-background);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 20px;
-  box-sizing: border-box;
-  font-size: 22px;
-  line-height: 1.5;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 2px solid var(--borda);
+    background-color: var(--caixa-normal-background);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    font-size: 22px;
+    line-height: 1.5;
 }
 
 .circulo p {
-  color: var(--caixas-texto);
+    color: var(--caixas-texto);
 }
 
 .setas {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 45px;
-  font-size: 55px;
-  color: var(--seta);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    font-size: 55px;
+    color: var(--seta);
 }
 
 .seta-baixo {
-  transform: rotate(180deg);
+    transform: rotate(180deg);
 }
 
+/* ---------- Biografias ---------- */
 .biografia {
-  background-color: var(--table-body-background);
-  border: 2px solid var(--borda);
-  border-left: 6px solid var(--conceitos-barra);
-  border-radius: 12px;
-  padding: 16px 24px 20px;
-  margin: 24px 0;
-  overflow: auto; /* contém o desenho flutuante */
+    background-color: var(--table-body-background);
+    border: 2px solid var(--borda);
+    border-left: 6px solid var(--conceitos-barra);
+    border-radius: var(--raio);
+    padding: 16px 24px 20px;
+    margin: 24px 0;
+    overflow: auto;           /* contém o desenho flutuante */
 }
 
 .biografia h4 {
-  margin-top: 0;
-  margin-bottom: 10px;
-  color: var(--conceitos-titulo);
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: var(--conceitos-titulo);
 }
 
 .biografia p {
-  margin: 0;
-  text-align: justify;
+    margin: 0;
+    text-align: justify;
+    hyphens: auto;
 }
 
-/* Opcional: para quando tiveres o desenho (<img class="biografia-desenho" ...>) */
 .biografia-desenho {
-  float: right;
-  width: 150px;
-  height: auto;
-  margin: 0 0 10px 20px;
-  border-radius: 10px;
-  border: 2px solid var(--borda);
+    float: right;
+    width: 150px;
+    height: auto;
+    margin: 0 0 10px 20px;
+    border-radius: 10px;
+    border: 2px solid var(--borda);
+}
+
+/* ---------- Para saber mais (links externos) ---------- */
+.saber-mais {
+    background-color: var(--table-body-background);
+    border: 2px solid var(--borda);
+    border-left: 6px solid var(--conceitos-barra);
+    border-radius: var(--raio);
+    padding: 12px 24px;
+    margin: 24px 0;
+}
+
+.saber-mais h4 {
+    margin-top: 0;
+    color: var(--conceitos-titulo);
+}
+
+.lingua {
+    font-size: 0.75em;
+    padding: 1px 6px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-pequeno);
+}
+
+
+/* =========================================================
+   7. LUZINHAS DE NATAL (só com data-theme="christmas")
+   ========================================================= */
+
+[data-theme="christmas"] body::before,
+[data-theme="christmas"] body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 28px;
+    pointer-events: none;     /* não bloqueia cliques */
+    z-index: 100;
+    background-repeat: repeat-x, repeat-x, no-repeat;
+    background-size: 160px 28px, 160px 28px, 100% 2px;
+    background-position: 0 0, 0 0, 0 4px;
+    animation: piscar 1.6s ease-in-out infinite;
+}
+
+/* Camada 1: vermelho e verde */
+[data-theme="christmas"] body::before {
+    background-image:
+        radial-gradient(circle at 20px 10px, #ff4040 0 5px, rgba(255, 64, 64, .4) 6px, transparent 14px),
+        radial-gradient(circle at 100px 10px, #3ddc6a 0 5px, rgba(61, 220, 106, .4) 6px, transparent 14px),
+        linear-gradient(#2b2b2b, #2b2b2b);
+}
+
+/* Camada 2: dourado e azul-gelo (pisca ao contrário) */
+[data-theme="christmas"] body::after {
+    background-image:
+        radial-gradient(circle at 60px 10px, #ffd54a 0 5px, rgba(255, 213, 74, .45) 6px, transparent 14px),
+        radial-gradient(circle at 140px 10px, #7fd3ff 0 5px, rgba(127, 211, 255, .45) 6px, transparent 14px),
+        linear-gradient(#2b2b2b, #2b2b2b);
+    animation-delay: .8s;
+}
+
+@keyframes piscar {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: .25; }
+}
+
+/* Espaço para as luzes não taparem o conteúdo, o botão Menu nem o × */
+[data-theme="christmas"] #conteudo { padding-top: 40px; }
+[data-theme="christmas"] .openbtn { top: 36px; }
+[data-theme="christmas"] .accordion { padding-top: 80px; }
+[data-theme="christmas"] .accordion .closebtn { top: 32px; }
+
+/* Emojis do acordeão */
+[data-theme="christmas"] .accordion summary::after { content: "🎄"; }
+[data-theme="christmas"] .accordion details[open] summary::after { content: "🎁"; }
+
+
+/* =========================================================
+   8. RESPONSIVO, MOVIMENTO E IMPRESSÃO
+   ========================================================= */
+
+@media screen and (max-height: 450px) {
+    .accordion { padding-top: 15px; }
+    .accordion a { font-size: 18px; }
+}
+
+@media screen and (max-width: 800px) {
+    /* A sidebar sobrepõe o conteúdo em vez de o empurrar */
+    #conteudo { margin-left: 0 !important; }
+}
+
+@media screen and (max-width: 700px) {
+    .esquema { flex-direction: column; }
+    .setas { flex-direction: row; gap: 25px; transform: rotate(90deg); }
 }
 
 @media screen and (max-width: 600px) {
-  .biografia-desenho {
-    float: none;
-    display: block;
-    margin: 0 auto 14px;
-  }
+    .banner h1 { font-size: 56px; }
+
+    .biografia-desenho {
+        float: none;
+        display: block;
+        margin: 0 auto 14px;
+    }
 }
 
-.tabela-lado {
-  display: flex;
-  align-items: flex-start;  /* alinha pelo topo */
-  gap: 30px;
-  flex-wrap: wrap;          /* no telemóvel, a div passa para baixo da tabela */
-  margin: 16px 0;
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+
+    [data-theme="christmas"] body::before,
+    [data-theme="christmas"] body::after { animation: none; }
 }
 
-.tabela-lado table {
-  flex: 0 0 auto;           /* a tabela mantém a largura dela */
-}
+@media print {
+    #sidebar-container,
+    #topbutton,
+    .openbtn,
+    body::before,
+    body::after { display: none !important; }
 
-.tabela-texto {
-  flex: 1;                  /* ocupa o resto da largura */
-  min-width: 240px;
+    #conteudo { margin-left: 0 !important; padding-top: 20px !important; }
+    body { background: #fff; font-size: 12pt; }
 }
