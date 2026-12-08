@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt" data-theme="christmas">
+<html lang="pt">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +7,8 @@
 
     <link rel="stylesheet" href="css/styles.css">
     <link rel="icon" href="imagens/phiicon.ico">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=featured_seasonal_and_gifts,pets">
   </head>
 
   <body>
@@ -14,6 +16,9 @@
       <div id="sidebar-container"></div>
 
       <button onclick="topFunction()" id="topbutton" title="Voltar ao topo">➜</button>
+      <button type="button" id="temabtn" class="temabtn" onclick="switchFunction()" title="Mudar de tema">
+        <span class="material-symbols-outlined"></span>
+      </button>
 
       <header>
         <h1>6. Epistemologia</h1>
@@ -28,8 +33,8 @@
         <a href="#desafio-cetico">6.2) O desafio cético: principais argumentos</a>
         <ul>
           <li><a href="#clarificacao-problema">6.2.1) Clarificação do problema</li>
-          <li><a href="#argumentos-ceticos">6.1.2) Os principais argumentos céticos</li>
-          <li><a href="#criticas-ceticismo">6.1.3) Objeções ao ceticismo</li>
+          <li><a href="#argumentos-ceticos">6.2.2) Os principais argumentos céticos</li>
+          <li><a href="#criticas-ceticismo">6.2.3) Objeções ao ceticismo</li>
         </ul>
         <a href="#descartes">6.3) René Descartes, a resposta racionalista</a>
         <ul>
@@ -81,7 +86,7 @@
               <section id="sentidos-conhecer">
                 <h4><u>Diferentes sentidos de conhecer</u></h4>
 
-                <table border="1">
+                <table border="1" class="tabela-scroll">
                   <caption>Diferentes sentidos de conhecer</caption>
                   <thead>
                     <tr>
@@ -110,7 +115,7 @@
                 </table>
 
                 <p>
-                  Apesar de haver diversos tipos de conhecimento, o tipo que nos interessa investigar é o <strong>conhecimento proposicional</strong> ou <strong>saber-que</strong>. É a ele que nos referiremos neste processo de clarificação, porque nos permite analisar com maior precisão as condições que tornam uma crença num verdadeiro conhecimento
+                  Apesar de haver diversos tipos de conhecimento, o tipo que nos interessa investigar é o <strong>conhecimento proposicional</strong> ou <strong>saber-que</strong>. É a ele que nos referiremos neste processo de clarificação, porque nos permite analisar com maior precisão as condições que tornam uma crença num verdadeiro conhecimento.
                 </p>
 
                 <p>
@@ -136,7 +141,7 @@
               <section id="verdade">
                 <h4><u>Verdade e conhecimento</u></h4>
                 <p>
-                  Para haver conhecimento, é necessário que as nossas crenças sejam verdadeiras. A crença têm conteúdo proposicional, podendo então ser verdadeiras ou falsas. Será verdadeira se, e só se, tal crença for um <strong>facto</strong>. Estamos perante uma crença falsa, caso a nossa crença não esteja em conformidade com a verdade. Todo o conhecimento é crença verdadeira, ou, por outras palavras, a verdade é uma condição necessária para o conhecimento. Mas será esta suficiente? Vejamos o seguinte exemplo:
+                  Para haver conhecimento, é necessário que as nossas crenças sejam verdadeiras. As crenças têm conteúdo proposicional, podendo então ser verdadeiras ou falsas. Será verdadeira se, e só se, tal crença for um <strong>facto</strong>. Estamos perante uma crença falsa, caso a nossa crença não esteja em conformidade com a verdade. Todo o conhecimento é crença verdadeira, ou, por outras palavras, a verdade é uma condição necessária para o conhecimento. Mas será esta suficiente? Vejamos o seguinte exemplo:
                 </p>
 
                 <ul>
@@ -152,7 +157,7 @@
                 <h4><u>Justificação e conhecimento</u></h4>
 
                 <p>
-                  Tal como a crença e a verdade são condições necessárias, mas não suficientes para conhecimento, o mesmo aplica-se à justificação. Porquê? Uma justificação, ou seja, uma razão para acreditar, é geralmente constituída por uma premissa ou conjunto de premissas que aumentam a probabilidade de a crença, a conclusão, ser plausível. No entanto, tais premissas podem ser falsidades. Durante séculos, acreditou-se, falsamente, que a terra estava no centro do universo. Esta crença era justificada pela observação da suposta rotação do Sol à volta da terra. No entanto, não era conhecimento porque é uma falsidade.
+                  Tal como a crença e a verdade são condições necessárias, mas não suficientes para conhecimento, o mesmo aplica-se à justificação. Porquê? Uma justificação, ou seja, uma razão para acreditar, é geralmente constituída por uma premissa ou conjunto de premissas que aumentam a probabilidade de a crença, a conclusão, ser plausível. No entanto, tais premissas podem ser falsidades. Durante séculos, acreditou-se, falsamente, que a terra estava no centro do universo. Esta crença era justificada pela observação da suposta rotação do Sol à volta da Terra. No entanto, não era conhecimento porque é uma falsidade.
                 </p>
 
                 <p>
@@ -165,7 +170,7 @@
               <h3>6.1.2) Os contraexemplos de Gettier</h3>
 
               <section class="biografia">
-                <h4>Edmind Gettier</h4>
+                <h4>Edmund Gettier</h4>
                 <img class="biografia-desenho" src="imagens/placeholder.png" alt="Desenho Edmund Gettier">
                 <p>
                   Edmund Gettier (1927-2021) foi um filósofo norte-americano, nascido em Baltimore, nos Estados Unidos. Ficou conhecido pela sua contribuição para a epistemologia, área da Filosofia que estuda o conhecimento. Em 1963, publicou o artigo <em>Is Justified True Belief Knowledge?</em> ("Será a crença verdadeira justificada conhecimento?"), no qual questionou a definição tradicional de conhecimento como uma crença verdadeira justificada. Através de exemplos, demonstrou que uma pessoa pode ter uma crença verdadeira e justificada sem realmente possuir conhecimento. As suas ideias ficaram conhecidas como Problema de Gettier e tiveram um grande impacto na Filosofia contemporânea, levando vários filósofos a procurar novas definições de conhecimento. Gettier tornou-se, assim, uma figura fundamental no debate filosófico sobre o que significa verdadeiramente saber alguma coisa.
@@ -173,15 +178,15 @@
               </section>
 
               <p>
-                Gettier argumenta que crença, a verdade e a justificação, apesar de serem condições suficientes para o conhecimento, são <strong>insuficientes</strong> para o definir. Ou seja, falta alguma condição que não está na definição CVJ. Vejamos o seguinte exemplo:
+                Gettier argumenta que crença, a verdade e a justificação, apesar de serem condições necessárias para o conhecimento, são <strong>insuficientes</strong> para o definir. Ou seja, falta alguma condição que não está na definição CVJ. Vejamos o seguinte exemplo:
               </p>
 
               <p>
-                O Martim Maganinho Bispo entra em uma sala com um relógio de parede que marca exatamente 14h30. Ele tem todos os motivos para acreditar que são 14h30 porque aquele relógio tem trabalhado bem ao longo dos anos. E realmente eram 14h30. No entanto, o relógio estava sem pilha.
+                O Martim Maganinho Bispo entra numa sala com um relógio de parede que marca exatamente 14h30. Ele tem todos os motivos para acreditar que são 14h30 porque aquele relógio tem trabalhado bem ao longo dos anos. E realmente eram 14h30. No entanto, o relógio estava sem pilha.
               </p>
 
               <p>
-                Esta crença verdadeiramente justificada é fruto do acaso. Um relógio estragado está certo duas vezes por dia. Assim, argumenta Gettier que não é por ser CVJ que seja conhecimento.
+                Esta crença verdadeira e justificada é fruto do acaso. Um relógio estragado está certo duas vezes por dia. Assim, argumenta Gettier que não é por ser CVJ que seja conhecimento.
               </p>
 
               <p>
@@ -226,7 +231,7 @@
               </section>
 
               <p>
-                Independentemente do tipo de ceticismo que estivermos a falar, não o podemos ignorar pois levantam questões importantes acerca da possibilidade do conhecimento. Enfrentar o problema da possibilidade do conhecimento é, pois, procurar responder ao <strong>desafio cético</strong>.
+                Independentemente do tipo de ceticismo de que estivermos a falar, não o podemos ignorar pois levantam questões importantes acerca da possibilidade do conhecimento. Enfrentar o problema da possibilidade do conhecimento é, pois, procurar responder ao <strong>desafio cético</strong>.
               </p>
 
               <p>
@@ -236,7 +241,7 @@
               <ul class="argumento">
                 <li>Se S sabe que P, então não é possível que S esteja enganado acerca de P.</li>
                 <li>É possível que S esteja enganado acerca de P.</li>
-                <li>Logo, S não sabe que P</li>
+                <li>Logo, S não sabe que P.</li>
               </ul>
               <aside>
                 <p>
@@ -250,7 +255,7 @@
             </section>
 
             <section id="argumentos-ceticos">
-              <h3>6.1.2) Os principais argumentos céticos</h3>
+              <h3>6.2.2) Os principais argumentos céticos</h3>
 
               <p>
                 Os argumentos céticos que vamos explorar são os seguintes:
@@ -274,12 +279,12 @@
                 </p>
 
                 <p>
-                  De acordo com o ceticismo, quando pretendemos justificaar uma crença por intermédio de outras crenças estão disponíveis apenas <strong>três alternativas (trilema de Agripa)</strong>
+                  De acordo com o ceticismo, quando pretendemos justificar uma crença por intermédio de outras crenças estão disponíveis apenas <strong>três alternativas (trilema de Agripa)</strong>
                 </p>
 
                 <ul>
-                  <li>Ou <strong>regredimos infinitamente</strong> na cadeia de jusficicações, justificando o porquê dos relógios adiantarem uma hora, justificando o porquê dessa justificação, ...;</li>
-                  <li>Ou paramos arbitrariamente numa <strong>crença não justificada</strong> (dogma ou axioma), justificando que é-nos benéfico esta mudança de hora porque temos mais horas acordados com luz natural e a luz natural é boa para o nosso ciclo de sono e para poupar luz.</li>
+                  <li>Ou <strong>regredimos infinitamente</strong> na cadeia de justificações, justificando o porquê dos relógios adiantarem uma hora, justificando o porquê dessa justificação, ...;</li>
+                  <li>Ou paramos arbitrariamente numa <strong>crença não justificada</strong> (dogma ou axioma), justificando que nos é benéfico esta mudança de hora porque temos mais horas acordados com luz natural e a luz natural é boa para o nosso ciclo de sono e para poupar luz.</li>
                   <li>Ou <strong>raciocinamos em círculo</strong>, justificando que se os relógios não fossem adiantados, continuariam atrasados uma hora, o que demonstra que estão atrasados porque ainda não foram adiantados, sendo necessário adiantá-los porque estão atrasados.</li>
                 </ul>
 
@@ -362,14 +367,14 @@
             </section>
 
             <section id="criticas-ceticismo">
-              <h3>6.1.3) Objeções ao ceticismo</h3>
+              <h3>6.2.3) Objeções ao ceticismo</h3>
 
               <p>
                 O <strong>ceticismo radical</strong> é <strong>autorrefutante</strong>. Se afirmamos que não podemos conhecer nada e essa crença for verdadeira e apoiada pelos argumentos céticos, estamos a formar uma crença verdadeira justificada, ou seja, <strong>conhecimento</strong>.
               </p>
 
               <p>
-                A seguir, veremos as criticas e tentativas de René Descartes e David Hume de superar o ceticismo.
+                A seguir, veremos as críticas e tentativas de René Descartes e David Hume de superar o ceticismo.
               </p>
             </section>
           
@@ -456,7 +461,7 @@
                 <article class="conceitos">
                   <h6>Conhecimento <em>a posteriori</em></h6>
                   <p>
-                    Conhecimento posterior à experiência, baseado na experiência sensivel.
+                    Conhecimento posterior à experiência, baseado na experiência sensível.
                   </p>
                   <p>
                     &emsp;<em>Exemplo:</em> "O ferro dilata com o calor."
@@ -502,7 +507,7 @@
               </p>
 
               <p>
-                Descartes, embora tenha como ponto de partida a dúvida cética, <strong>não é um cético</strong>. Pelo contrário, a dúvida cartesiana tem como propósito combater e refutar o ceticismo, ou seja, demonstrar que temos de facto conhecimento - crenças verdadeiramente justificadas.
+                Descartes, embora tenha como ponto de partida a dúvida cética, <strong>não é um cético</strong>. Pelo contrário, a dúvida cartesiana tem como propósito combater e refutar o ceticismo, ou seja, demonstrar que temos de facto conhecimento - crenças verdadeiras e justificadas.
               </p>
 
               <p>
@@ -517,14 +522,14 @@
                 </p>
 
                 <p>
-                  À semelhança da tradição cética, Descartes começa por constatar que os sentidos por vezes nos enganam. <strong>Distorções, ilusões ou alucinações</strong> perceptivas são experiências que, em algum momento, todos nós já vivenciamos. Sendo perfeitamente possível que os objetos empíricos não correspondam exatamente ao que deles percebemos pelos sentidos, as crenças recebidas por esta via <strong>não resistem à dúvida</strong>. Não sendo infalíveis, não podem o alicerce que tanto procuramos. Devem ser assim, <strong>rejeitados</strong>.
+                  À semelhança da tradição cética, Descartes começa por constatar que os sentidos por vezes nos enganam. <strong>Distorções, ilusões ou alucinações</strong> perceptivas são experiências que, em algum momento, todos nós já vivenciamos. Sendo perfeitamente possível que os objetos empíricos não correspondam exatamente ao que deles percebemos pelos sentidos, as crenças recebidas por esta via <strong>não resistem à dúvida</strong>. Não sendo infalíveis, não podem ser o alicerce que tanto procuramos. Devem, assim, ser <strong>rejeitados</strong>.
                 </p>
               </section>
 
               <section>
-                <h4><u>Segundo nível da dúvida - Vigília e sono não de podem distinguir</u></h4>
+                <h4><u>Segundo nível da dúvida - Vigília e sono não se podem distinguir</u></h4>
                 <p>
-                  Tal como já apresentado anteriormente pelos céticos, temos o argumento do sono em conflito com a dúvida. Contrariando o realismo de senso comum, a ausência de um critério seguro que permita diferenciar o sono da vigília abre a possibilidade de as suas percepções atuais, ainda que vívidas e nítidas, serem falsas. Qual de vós nunca teve um sonho que não conseguiu distinguir da realidade até acordar? Havendo dúvida, devemos <strong>rejeitar</strong>, mais uma vez, os sentidos.
+                  Tal como já apresentado anteriormente pelos céticos, temos o argumento do sono em conflito com a dúvida. Contrariando o realismo de senso comum, a ausência de um critério seguro que permita diferenciar o sono da vigília abre a possibilidade de as nossas percepções atuais, ainda que vívidas e nítidas, serem falsas. Qual de vós nunca teve um sonho que não conseguiu distinguir da realidade até acordar? Havendo dúvida, devemos <strong>rejeitar</strong>, mais uma vez, os sentidos.
                 </p>
               </section>
 
@@ -550,7 +555,7 @@
                 </section>
 
                 <p>
-                  Mas… rejeitando ambos o conhecimento <em>a priori</em> e o conhecimento <em>a posteriori</em>, o que resta? Tendo razões para suspeitar de tudo, será que o ceticismo dominou Descartes? No fim do túnel, Descartes viu uma pequena luz, trazido-lhe pela intuição pura - a primeira certeza invulnerável à dúvida: <strong>a existência do sujeito que duvida</strong>. A dúvida atua sobre todos os objetos do conhecimento, mas não pode atuar sobre a existência daquele que assim duvida. Duvidar é pensar e para pensar é preciso existir. Mesmo que sejamos um cérebro numa cuba, é necessário o cérebro para pensar. Pensar é, pois, condição suficiente para existir: <strong>penso, logo existo</strong> (cogito ergo sum). Seria racionalmente contraditório pensar e não existir. A existência do eu que pensa (ou cogito) é assim uma certeza inabalável que resiste, inclusivamente, à dúvida hiperbólica, à extravagante ficção de um génio maligno que deliberadamente o enganasse.
+                  Mas… rejeitando ambos o conhecimento <em>a priori</em> e o conhecimento <em>a posteriori</em>, o que resta? Tendo razões para suspeitar de tudo, será que o ceticismo dominou Descartes? No fim do túnel, Descartes viu uma pequena luz, trazida-lhe pela intuição pura - a primeira certeza invulnerável à dúvida: <strong>a existência do sujeito que duvida</strong>. A dúvida atua sobre todos os objetos do conhecimento, mas não pode atuar sobre a existência daquele que assim duvida. Duvidar é pensar e para pensar é preciso existir. Mesmo que sejamos um cérebro numa cuba, é necessário o cérebro para pensar. Pensar é, pois, condição suficiente para existir: <strong>penso, logo existo</strong> (cogito ergo sum). Seria racionalmente contraditório pensar e não existir. A existência do eu que pensa (ou cogito) é assim uma certeza inabalável que resiste, inclusivamente, à dúvida hiperbólica, à extravagante ficção de um génio maligno que deliberadamente o enganasse.
                 </p>
 
                 <div class="resumo">
@@ -706,7 +711,7 @@
                   O <strong>argumento da marca impressa</strong> apoia-se na ideia de causalidade:
                 </p>
                 <ul class="argumento">
-                  <li>Enquanto coisa pensante, Descartes sabe que dúvida.</li>
+                  <li>Enquanto coisa pensante, Descartes sabe que duvida.</li>
                   <li>Se duvida, consequentemente, não é um ser perfeito, pois conhecer é claramente uma perfeição maior do que duvidar.</li>
                   <li>Contudo, encontra em si a ideia de perfeição.</li>
                   <li>Pensa o filósofo, que esta ideia força uma causa, causa tal que não pode ser o próprio sujeito imperfeito.</li>
@@ -726,14 +731,14 @@
 
                 <h4><u>Deus como garante epistemológico</u></h4>
                 <p>
-                  Concluímos anteriormente, Deus existe. Mas, o que nos autoriza afirmar que este ser perfeito não é enganador? A <strong>infinita bondade divina</strong>, que está incluída na sua perfeição. Se Deus é perfeito, terá todas as todas as perfeições. A bondade é mais perfeita do que a maldade. Um ser todo bondoso e todo poderoso não teria a intenção de nos enganar e protegeria-nos de qualquer outro possível ser com intenção de nos enganar.
+                  Concluímos anteriormente que Deus existe. Mas, o que nos autoriza afirmar que este ser perfeito não é enganador? A <strong>infinita bondade divina</strong>, que está incluída na sua perfeição. Se Deus é perfeito, terá todas as perfeições. A bondade é mais perfeita do que a maldade. Um ser todo bondoso e todo poderoso não teria a intenção de nos enganar e nos protegeria de qualquer outro possível ser com intenção de nos enganar.
                 </p>
 
                 <p>
                   Deus garante que aquilo que é concebido como evidente é necessariamente verdadeiro, incluindo a realidade das coisas propostas fora da sua mente, o conhecimento empírico e as verdades da matemática e da geometria. É agora uma mente e um corpo e não apenas uma coisa pensante.
                 </p>
 
-                <p>Com Deus como garante epistemológico, Descartes pode agora inferir por dedução outras verdades e reconstruir, com toda a segurança e confiança, um edifício ou um sistema de crenças verdadeiramente justificadas.</p>
+                <p>Com Deus como garante epistemológico, Descartes pode agora inferir por dedução outras verdades e reconstruir, com toda a segurança e confiança, um edifício ou um sistema de crenças verdadeiras e justificadas.</p>
 
                 <p>
                   Na ordem da investigação, Deus é a segunda crença descoberta por Descartes e a mais importante, pois garante quaisquer outras.
@@ -748,7 +753,7 @@
                 David Hume, filósofo do século XVIII que vamos estudar a seguir, afirma que a dúvida cartesiana é <strong>impraticável</strong> pela própria natureza humana. Nós não conseguimos duvidar de absolutamente tudo. Pensem no ceticismo radical: embora se tenha em mente que nenhum conhecimento é possível, ainda se tem em mente conhecimento prático.
               </p>
                 
-              <h4><u>Descartes incorre uma petição de princípio</u></h4>
+              <h4><u>Descartes incorre numa petição de princípio</u></h4>
               <p>
                 É apontado que Descartes cometeu uma <strong>petição de princípio</strong>, conhecida de tal modo que esta objeção é conhecida como <strong>círculo cartesiano</strong>. Este argumento critica o facto do filósofo sustentar que <strong>Deus existe porque o concebe como uma ideia clara e distinta</strong> em estar <strong>certo que as ideias claras e distintas são verdadeiras, pois Deus existe</strong>.
               </p>
@@ -781,7 +786,7 @@
 
               <p>Em oposição ao racionalismo, encontra-se o empirismo. A seguinte tabela apresenta uma comparação entre ambos:</p>
 
-              <table border="1">
+              <table border="1" class="tabela-scroll">
                 <caption>Racionalismo VS Empirismo</caption>
                 <thead>
                   <tr>
@@ -804,7 +809,7 @@
                   <tr>
                     <td class="tabela-categoria">Sentidos</td>
                     <td>Podem enganar, não são fiáveis</td>
-                    <td>Essênciais para obter conhecimento</td>
+                    <td>Essenciais para obter conhecimento</td>
                   </tr>
                   <tr>
                     <td class="tabela-categoria">Há conhecimento à nascença?</td>
@@ -820,7 +825,7 @@
               </table>
 
               <p>
-                À semelhança do racionalismo, o empirismo também defende o <strong>funcionalismo</strong> e o <strong>infalibilismo</strong>, ou seja, o conhecimento deve repousar sob crenças básicas infalíveis e indubitáveis.
+                À semelhança do racionalismo, o empirismo também defende o <strong>fundacionalismo</strong> e o <strong>infalibilismo</strong>, ou seja, o conhecimento deve repousar sobre crenças básicas infalíveis e indubitáveis.
               </p>
 
               <p>
@@ -857,7 +862,7 @@
               </section>
 
               <p>
-                O escrutínio de Hume começa pela consciência e pelos seus conteúdos. Conclui que tudo o que nela encontramos são <strong>perceções</strong>. Estas organizam-se em duas classes ou categorias que se distinguem entre si pelos seus <strong>graus de força e vivicidade</strong>: as <strong>impressões</strong> e as <strong>ideias</strong>.
+                O escrutínio de Hume começa pela consciência e pelos seus conteúdos. Conclui que tudo o que nela encontramos são <strong>perceções</strong>. Estas organizam-se em duas classes ou categorias que se distinguem entre si pelos seus <strong>graus de força e vivacidade</strong>: as <strong>impressões</strong> e as <strong>ideias</strong>.
               </p>
 
               <p>
@@ -880,7 +885,7 @@
               </p>
 
               <p>
-                Se, mais tarde, nos recordarmos que, por exemplo, Aristóteles segura a <em>Ética a Nicómaco</em> e estende a palma da mão para a terra, simbolizando a filosofia natural, a experiência empírica e a observação do mundo real, falamos de <strong>ideias</strong>.
+                Se, mais tarde, nos recordarmos que, por exemplo, Aristóteles segura a <em>Ética a Nicómaco</em> e estende a palma da mão para a Terra, simbolizando a filosofia natural, a experiência empírica e a observação do mundo real, falamos de <strong>ideias</strong>.
               </p>
 
               <p>
@@ -893,7 +898,7 @@
                 <article class="conceitos">
                   <h6>Princípio da Cópia</h6>
                   <p>
-                    Todos as ideias derivam direta ou indiretamente das impressões.
+                    Todas as ideias derivam direta ou indiretamente das impressões.
                   </p>
                 </article>
               </section>
@@ -906,7 +911,7 @@
                 A tabela seguinte resume e faz uma comparação dos novos conceitos:
               </p>
 
-              <table border="1">
+              <table border="1" class="tabela-scroll">
                 <caption>Percepções</caption>
                 <thead>
                   <tr>
@@ -917,10 +922,10 @@
                 <tbody>
                   <tr>
                     <td>São os objetos da experiência presente</td>
-                    <td>São reprsentações ou imagens das impessões</td>
+                    <td>São representações ou imagens das impressões</td>
                   </tr>
                   <tr>
-                    <td>Dizem respeito ao senti.</td>
+                    <td>Dizem respeito ao sentir.</td>
                     <td>Dizem respeito ao pensar</td>
                   </tr>
                   <tr>
@@ -939,7 +944,7 @@
               </p>
 
               <ul class="argumento">
-                <li>Existem pessoas, como os cegos e os surdos, com incapacidades que os privam, desde nascença, de um certo tipo se sensações externas.</li>
+                <li>Existem pessoas, como os cegos e os surdos, com incapacidades que os privam, desde nascença, de um certo tipo de sensações externas.</li>
                 <li>Se as ideias não derivassem das impressões, seria possível formar imagens ou representações na sua ausência.</li>
                 <li>Porém, a verdade é que as pessoas com uma incapacidade que as priva, desde nascença, de um certo tipo de sensações externas não podem ter as imagens ou representações correspondentes.</li>
                 <li>Todas as ideias são cópias de impressões.</li>
@@ -1000,7 +1005,7 @@
 
               <p>Abaixo está uma tabela a comparar ambos, para facilitar a vossa compreensão:</p>
 
-              <table border="1">
+              <table border="1" class="tabela-scroll">
                 <caption>Proposições</caption>
                 <thead>
                   <tr>
@@ -1037,7 +1042,7 @@
             <section id="justificacao-questoes-facto">
               <h3>6.4.4) A justificação das questões de facto</h3>
               <p>
-                Imagina que pões cubos de gelo em um ambiente quente. Com o passar do tempo, vês que derreteram. Podemos concluir que o calor fez o gelo derreter, certo? Bem... David Hume discordaria connosco.
+                Imagina que pões cubos de gelo num ambiente quente. Com o passar do tempo, vês que derreteram. Podemos concluir que o calor fez o gelo derreter, certo? Bem... David Hume discordaria connosco.
               </p>
               <section id="problema-causalidade">
                 <h4><u>O problema da causalidade</u></h4>
@@ -1084,7 +1089,7 @@
                 </p>
 
                 <p>
-                  Só observarmos a sucessão de dois acontecimentos, a conexão necessária não pode ser fundamentada. A combinação sequencial, ainda que recorrente, de dois acontecimentos pode ser fruto do acaso.
+                  Como só observarmos a sucessão de dois acontecimentos, a conexão necessária não pode ser fundamentada. A combinação sequencial, ainda que recorrente, de dois acontecimentos pode ser fruto do acaso.
                 </p>
 
                 <p>
@@ -1102,7 +1107,7 @@
                   <article class="conceitos">
                     <h6>Hábito ou costume</h6>
                     <p>
-                      Predeposição psicológica para passar de A para B, conforme a sua repetição constante.
+                      Predisposição psicológica para passar de A para B, conforme a sua repetição constante.
                     </p>
                   </article>
 
@@ -1136,7 +1141,7 @@
                 </section>
 
                 <p>
-                  Segundo hume, o conhecimento substancial baseia-se na <strong>indução</strong>, ou seja, usamos experiências passadaspara fazer <strong>generalizações</strong> e <strong>previsões</strong> sobre o futuro. Somente este processo permite-nos tirar conclusões sobre aquilo que ainda não observámos. Mas haverá boas razões para confiar nas nossas inferências indutivas?
+                  Segundo Hume, o conhecimento substancial baseia-se na <strong>indução</strong>, ou seja, usamos experiências passadas para fazer <strong>generalizações</strong> e <strong>previsões</strong> sobre o futuro. Somente este processo permite-nos tirar conclusões sobre aquilo que ainda não observámos. Mas haverá boas razões para confiar nas nossas inferências indutivas?
                 </p>
 
                 <p>
@@ -1218,7 +1223,7 @@
               <section id="problema-mundo-exterior">
                 <h4><u>O problema da existência do mundo exterior</u></h4>
                 <p>
-                  Sendo que apenas podemos ter acesso aos conteúdos da nossa mente e que a ideia de conexão necesária não está racionalmente justificada, segue-se que não pode haver certezas relativamente à existência do mundo exterior.
+                  Sendo que apenas podemos ter acesso aos conteúdos da nossa mente e que a ideia de conexão necessária não está racionalmente justificada, segue-se que não pode haver certezas relativamente à existência do mundo exterior.
                 </p>
 
                 <p>
@@ -1231,7 +1236,7 @@
               </section>
 
               <section id="ceticismo-moderado">
-                <h4><u>Cetiismo moderado ou mitigado</u></h4>
+                <h4><u>Ceticismo moderado ou mitigado</u></h4>
                 <p>
                   Se não podemos justificar ou provar pela razão (<em>a priori</em>) ou por intermédio da observação (<em>a posteriori</em>) porque confiamos na causalidade, na uniformidade da natureza, nas conclusões das inferências indutivas, nem na existência do mundo exterior, caímos num ceticismo radical? Hume afirma que <strong>não</strong>. "A dúvida cética, tanto relativamente à razão como aos sentidos, é uma doença que não pode ser radicalmente curada."
                 </p>

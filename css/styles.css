@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Grenze+Gotisch:wght@600&display=swap');
 
+/* Professor, pela quantidade de comentários, pode parecer que eu não fiz isto. O meu amigo Big C (Claude) só organizou,
+fez as luzinhas de natal, disse-me como podia fazer os esquemas e fez a adaptação para outros dispositivos. O resto fui
+eu, youtube e w3schools!!!! */
+
 /* =========================================================
    1. VARIÁVEIS
    ========================================================= */
@@ -51,9 +55,7 @@
     --borda: #f1ca1c;
 }
 
-/* ---------- Tema de Natal ----------
-   Ativar com: document.documentElement.dataset.theme = "christmas";
-   ou <html lang="pt" data-theme="christmas"> */
+/* ---------- Tema de Natal ---------- */
 [data-theme="christmas"] {
     /* Sidebar */
     --sidebar-background: #0b3d22;
@@ -124,11 +126,11 @@ img {
 
 #conteudo {
     transition: margin-left .5s;
-    padding: 20px;
+    padding: 20px 20px;
 }
 
 main {
-    max-width: 75ch;
+    max-width: 100ch;
     margin-inline: auto;
 }
 
@@ -182,38 +184,12 @@ p {
     color: var(--text-color);
 }
 
-/* Links do corpo do texto (fundo claro) */
 a {
     color: var(--link-corpo);
 }
 
 a:hover {
     color: var(--link-corpo-hover);
-}
-
-/* Links externos ganham uma setinha (mailto: não tem target, por isso não leva) */
-a[target="_blank"]::after {
-    content: " ↗";
-    font-size: 0.8em;
-}
-
-/* Foco visível para quem navega por teclado */
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible,
-input:focus-visible {
-    outline: 3px solid var(--link-sidebar-hover);
-    outline-offset: 2px;
-}
-
-/* Texto só para leitores de ecrã */
-.sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
 }
 
 .argumento li:last-child {
@@ -257,6 +233,7 @@ input:focus-visible {
     list-style: none;
 }
 
+/* Esconde a setinha pequena que aparece antes (tipo: > Saber mais; v Saber mais) */
 .accordion summary::-webkit-details-marker {
     display: none;
 }
@@ -602,29 +579,6 @@ tbody {
     border: 2px solid var(--borda);
 }
 
-/* ---------- Para saber mais (links externos) ---------- */
-.saber-mais {
-    background-color: var(--table-body-background);
-    border: 2px solid var(--borda);
-    border-left: 6px solid var(--conceitos-barra);
-    border-radius: var(--raio);
-    padding: 12px 24px;
-    margin: 24px 0;
-}
-
-.saber-mais h4 {
-    margin-top: 0;
-    color: var(--conceitos-titulo);
-}
-
-.lingua {
-    font-size: 0.75em;
-    padding: 1px 6px;
-    border: 1px solid var(--borda);
-    border-radius: var(--raio-pequeno);
-}
-
-
 /* =========================================================
    7. LUZINHAS DE NATAL (só com data-theme="christmas")
    ========================================================= */
@@ -674,54 +628,113 @@ tbody {
 [data-theme="christmas"] .accordion .closebtn { top: 32px; }
 
 /* Emojis do acordeão */
-[data-theme="christmas"] .accordion summary::after { content: "🎄"; }
-[data-theme="christmas"] .accordion details[open] summary::after { content: "🎁"; }
+[data-theme="christmas"] .accordion summary::after { content: "🎁"; }
+[data-theme="christmas"] .accordion details[open] summary::after { content: "😻"; }
+
+.temabtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99;
+    display: flex;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--button-color);
+    color: var(--button-arrow);
+    cursor: pointer;
+}
+
+.temabtn:hover { background-color: var(--button-hover); }
+
+/* Fica abaixo das luzinhas */
+[data-theme="christmas"] .temabtn { top: 36px; }
+
+@media print {
+    .temabtn { display: none; }
+}
 
 
 /* =========================================================
    8. RESPONSIVO, MOVIMENTO E IMPRESSÃO
    ========================================================= */
-
-@media screen and (max-height: 450px) {
-    .accordion { padding-top: 15px; }
-    .accordion a { font-size: 18px; }
-}
-
+ 
+/* ---------- Tablets (até 800px) ---------- */
 @media screen and (max-width: 800px) {
     /* A sidebar sobrepõe o conteúdo em vez de o empurrar */
     #conteudo { margin-left: 0 !important; }
+ 
+    /* Espaço para o botão Menu não tapar o início da página */
+    #conteudo,
+    [data-theme="christmas"] #conteudo { padding-top: 80px; }
 }
-
+ 
+/* ---------- Esquema na vertical (até 700px) ---------- */
 @media screen and (max-width: 700px) {
     .esquema { flex-direction: column; }
     .setas { flex-direction: row; gap: 25px; transform: rotate(90deg); }
 }
-
+ 
+/* ---------- Telemóveis (até 600px) ---------- */
 @media screen and (max-width: 600px) {
+    body { font-size: 18px; }
+ 
+    h1 { font-size: 32px; }
+    h2 { font-size: 28px; }
+    h3 { font-size: 25px; }
+ 
     .banner h1 { font-size: 56px; }
-
+    .banner-logo { max-width: 160px; }
+ 
+    .biografia { padding: 14px 16px; }
+    .biografia p { text-align: left; }
     .biografia-desenho {
         float: none;
         display: block;
         margin: 0 auto 14px;
     }
+ 
+    .resumo { padding: 25px 0; }
+    .caixa-final { font-size: 23px; }
+ 
+    .circulo {
+        width: min(280px, 100%);
+        height: auto;
+        aspect-ratio: 1;
+        font-size: 19px;
+    }
+ 
+    .saber-mais { padding: 12px 16px; }
+    th, td { padding: 6px; }
+ 
+    #topbutton { right: 15px; bottom: 15px; padding: 12px; }
 }
-
+ 
+/* ---------- Ecrãs baixos (telemóvel deitado) ---------- */
+@media screen and (max-height: 450px) {
+    .accordion,
+    [data-theme="christmas"] .accordion { padding-top: 50px; }
+    .accordion a,
+    .accordion .panel a { font-size: 18px; }
+}
+ 
+/* ---------- Menos movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     * { transition: none !important; }
-
+ 
     [data-theme="christmas"] body::before,
     [data-theme="christmas"] body::after { animation: none; }
 }
-
+ 
+/* ---------- Impressão ---------- */
 @media print {
     #sidebar-container,
     #topbutton,
     .openbtn,
     body::before,
     body::after { display: none !important; }
-
+ 
     #conteudo { margin-left: 0 !important; padding-top: 20px !important; }
     body { background: #fff; font-size: 12pt; }
 }

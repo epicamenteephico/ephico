@@ -1,13 +1,13 @@
 // const = fazer constante
 // escrever um nome todo em maiúsculas é uma convenção que significa
 // que queremos que o valor seja imutável
-const PAGINAS = ["introducao.html", "logica.html", "livrearbitrio.html", "etica.html", "justica.html", "epistemologia.html", "ciencia.html", "religiao.html", "estetica.html"]; 
+const PAGINAS = ["logica.html", "epistemologia.html"]; 
 
 const lista = document.getElementById("lista-glossario");
 const campo = document.getElementById("pesquisa");
 const aviso = document.getElementById("sem-resultados");
 
-// Ignora maiúsculas e acentos: "logica" encontra "Lógica"
+// .lower() como em python; NFD transforma ó em o + ´; o unicode apaga os acentos.
 function limpar(texto) {
   return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
@@ -27,11 +27,19 @@ async function carregarPagina(pagina) {
     const corpo = artigo.cloneNode(true);
     corpo.querySelector("h6").remove();
 
-    // Secção mais próxima com id, para o link "Ver em..."
-    const secao = artigo.closest("section[id]");
+   const secao = artigo.closest("section[id]");
     let ref = null;
     if (secao) {
-      const cabecalho = secao.querySelector("h2, h3");
+      // Procura um título na secção; se não houver, sobe para a secção que a engloba
+      let cabecalho = null;
+      let atual = secao;
+      while (atual && !cabecalho) {
+        cabecalho = atual.querySelector("h2, h3");
+        atual = atual.parentElement
+          ? atual.parentElement.closest("section")
+          : null;
+      }
+
       ref = {
         href: pagina + "#" + secao.id,
         texto: cabecalho
